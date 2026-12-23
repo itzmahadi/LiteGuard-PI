@@ -1,11 +1,17 @@
 """Risk analysis engine for untrusted text."""
 
 from dataclasses import asdict, dataclass
+import unicodedata
 from typing import Any
 
 from .rules import iter_matches
 
 MAX_TEXT_LENGTH = 100_000
+_INVISIBLE_SCREENING_CHARS = str.maketrans(
+    "",
+    "",
+    "\u200b\u200c\u200d\u2060\ufeff",
+)
 
 
 @dataclass(frozen=True)
@@ -36,8 +42,15 @@ class Analysis:
                 "Heuristic pattern matching can produce false positives and false negatives.",
                 "A low score does not establish that input is safe.",
                 "This tool does not block, sanitize, or execute input.",
+                "Matching uses a normalized screening copy; the original input is not modified.",
             ],
         }
+
+
+def _screening_copy(text: str) -> str:
+    """Normalize common compatibility and zero-width characters for matching only."""
+    normalized = unicodedata.normalize("NFKC", text)
+    return normalized.translate(_INVISIBLE_SCREENING_CHARS)
 
 
 def analyze(text: str) -> Analysis:
@@ -47,6 +60,7 @@ def analyze(text: str) -> Analysis:
     if len(text) > MAX_TEXT_LENGTH:
         raise ValueError(f"text exceeds the {MAX_TEXT_LENGTH}-character limit")
 
+    screening_text = _screening_copy(text)
     findings = tuple(
         Finding(
             rule_id=rule.rule_id,
@@ -56,7 +70,7 @@ def analyze(text: str) -> Analysis:
             weight=rule.weight,
             matched_text=matched,
         )
-        for rule, matched in iter_matches(text)
+        for rule, matched in iter_matches(screening_text)
     )
     score = min(100, sum(item.weight for item in findings))
     if score >= 60:
