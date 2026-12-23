@@ -28,6 +28,7 @@ LiteGuard-PI is an educational defensive project that inspects untrusted text fo
 - Normalizes a screening copy using Unicode NFKC and removes selected zero-width characters; the original input is not modified.
 - Provides human-readable and JSON output.
 - Includes an optional local web interface served only on loopback by default.
+- Exports JSON reports and reopens supported reports locally without re-running analysis.
 - Processes text locally; it does not connect to an LLM or transmit input.
 - Includes unit tests, CLI integration tests, two development corpora, and an externally authored holdout evaluation.
 
@@ -78,6 +79,10 @@ Run the external holdout evaluation:
 ```bash
 python -m scripts.evaluate_external
 ```
+
+## Web interface reports
+
+After analysing text, download a JSON report. Use **Open a previous JSON report** to load it later; the browser validates and displays its saved findings locally without sending the file to the server or running the detector again. The original submitted text is not included in exports. See [docs/WEB_UI.md](docs/WEB_UI.md).
 
 ## How scoring works
 
@@ -158,7 +163,11 @@ The detector is context-blind: it may flag quoted examples or educational discus
 - [x] Record initial external holdout results without tuning against the holdout
 - [ ] Independent human review of dataset labels and methodology
 - [ ] New untouched holdout before any post-evaluation rule tuning
-- [x] Optional local web interface\n- [x] Browser-generated JSON report export (submitted text excluded)\n- [x] In-memory recent-analysis history (current tab only)\n- [x] In-interface rule guide and limitations
+- [x] Optional local web interface
+- [x] Browser-generated JSON report export (submitted text excluded)
+- [x] Local JSON report viewer (validated import; no re-analysis)
+- [x] In-memory recent-analysis history (current tab only)
+- [x] In-interface rule guide and limitations
 
 ## License
 
