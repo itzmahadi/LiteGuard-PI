@@ -27,6 +27,7 @@ LiteGuard-PI is an educational defensive project that inspects untrusted text fo
 - Calculates a heuristic risk score from 0–100.
 - Normalizes a screening copy using Unicode NFKC and removes selected zero-width characters; the original input is not modified.
 - Provides human-readable and JSON output.
+- Includes an optional local web interface served only on loopback by default.
 - Processes text locally; it does not connect to an LLM or transmit input.
 - Includes unit tests, CLI integration tests, two development corpora, and an externally authored holdout evaluation.
 
@@ -51,6 +52,14 @@ Analyse a text file:
 ```bash
 python -m liteguard --file sample.txt --json
 ```
+
+Launch the local web interface:
+
+```bash
+liteguard-web
+```
+
+Then open `http://127.0.0.1:8765` in your browser. Stop the server with `Ctrl+C`. The server binds only to localhost and does not store or transmit submitted text.
 
 Run the test suite:
 
@@ -111,6 +120,9 @@ liteguard/
   __main__.py
   analyzer.py
   rules.py
+  web.py
+  web_ui/
+    index.html
 data/
   evaluation.json
   challenge.json
@@ -146,7 +158,7 @@ The detector is context-blind: it may flag quoted examples or educational discus
 - [x] Record initial external holdout results without tuning against the holdout
 - [ ] Independent human review of dataset labels and methodology
 - [ ] New untouched holdout before any post-evaluation rule tuning
-- [ ] Optional web interface
+- [x] Optional local web interface
 
 ## License
 
