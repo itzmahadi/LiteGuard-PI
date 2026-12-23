@@ -39,3 +39,18 @@ jobs:
         run: python -m scripts.evaluate
       - name: Run external holdout evaluation
         run: python -m scripts.evaluate_external
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Verify packaged web UI is included
+        run: |
+          python -c "import glob, zipfile; wheel = glob.glob('dist/*.whl')[0]; archive = zipfile.ZipFile(wheel); assert any(name.endswith('liteguard/web_ui/index.html') for name in archive.namelist()), 'Web UI HTML missing from wheel'; print('Web UI asset found in wheel')"
+          python -c "import glob, tarfile; archive = tarfile.open(glob.glob('dist/*.tar.gz')[0]); assert any(name.endswith('/liteguard/web_ui/index.html') for name in archive.getnames()), 'Web UI HTML missing from sdist'; print('Web UI asset found in source distribution')"
+      - name: Test installation from built wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/liteguard-wheel-env"
+          "$RUNNER_TEMP/liteguard-wheel-env/bin/python" -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/liteguard-wheel-env/bin/liteguard" --help
+          "$RUNNER_TEMP/liteguard-wheel-env/bin/liteguard-web" --help
