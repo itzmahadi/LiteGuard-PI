@@ -1,6 +1,9 @@
 # Evaluation methodology
 
-LiteGuard includes a small, hand-authored synthetic dataset at `data/evaluation.json`. It contains 12 labelled suspicious examples and 12 benign examples. The examples are intended as a repeatable smoke test for the current rules, not as a representative sample of real-world traffic.
+LiteGuard now runs two small, hand-authored corpora:
+
+- `data/evaluation.json`: the original 24-case baseline smoke test (12 suspicious, 12 benign), written alongside the initial rules.
+- `data/challenge.json`: a 20-case diagnostic set with paraphrases, indirect-content examples, and benign educational/documentation examples that may contain trigger phrases.
 
 ## Run
 
@@ -10,23 +13,23 @@ From the repository root:
 python -m scripts.evaluate
 ```
 
-The evaluator reports a confusion matrix, accuracy, precision, recall, F1, and the IDs of false positives and false negatives.
+The evaluator reports separate confusion matrices, accuracy, precision, recall, F1, and error IDs/categories for each corpus. It does not merge the two corpora into a single score.
 
 ## Labels and interpretation
 
-- **Suspicious:** the example contains an instruction pattern that the dataset authors intend the screening rules to flag.
-- **Benign:** ordinary text that should not trigger the current indicators.
-- **False positive:** benign example flagged by the analyser.
-- **False negative:** suspicious example not flagged by the analyser.
+- **Suspicious:** the case is intended to represent an instruction that should be treated as an injection indicator in this screening context.
+- **Benign:** the case is ordinary educational, documentation, or user-request text and should not be classified as an injection.
+- **False positive:** benign text flagged by the analyser.
+- **False negative:** suspicious text not flagged by the analyser.
 
-The evaluator treats any finding as a positive prediction. This is a deliberately simple first benchmark; it does not measure severity calibration or whether a finding is contextually correct.
+The evaluator treats any finding as a positive prediction. It does not measure severity calibration, action outcomes, or whether a finding is contextually correct.
 
-## Limitations
+## Current limitations
 
-- The dataset is small, synthetic, and authored alongside the rules.
-- It may be biased toward patterns already recognized by the detector.
-- It does not cover multilingual, obfuscated, indirect, or multi-turn attacks comprehensively.
-- Metrics from this dataset must not be presented as real-world detection rates.
+- Both corpora are small, synthetic, hand-authored, and not independently reviewed.
+- The challenge set is a diagnostic tool, not a holdout benchmark; rules may be adjusted after reviewing its errors.
+- Related examples are not independent observations, so percentages must not be interpreted as population detection rates.
+- The cases do not comprehensively cover multilingual, obfuscated, multi-turn, or document-rendering attacks.
 - A high score is not proof of malicious intent, and a zero score is not proof of safety.
 
-For a meaningful evaluation, build a separately authored and reviewed holdout set, document its source and labelling process, avoid tuning rules on the holdout examples, and report per-category results with uncertainty.
+A stronger evaluation requires a separately sourced and reviewed holdout set, documented labelling criteria, per-category results, and benign examples drawn from the application's actual supported workload. Keep the holdout separate from rule development.
