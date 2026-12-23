@@ -15,11 +15,10 @@
 
 ## Before creating a public GitHub release
 
-- [ ] Confirm the package version and changelog match the intended tag.
-- [ ] Confirm the repository contains the advertised license file and that its terms are correct.
-- [ ] Build a wheel and source distribution, then inspect that the packaged HTML UI is included.
-- [ ] Test installation from the built wheel in a clean environment.
-- [ ] Manually test the documented Windows and Unix launch commands.
+- [x] Confirm the package and runtime versions both report 0.2.0.
+- [x] Confirm the MIT license file and package license metadata are present.
+- [x] Add CI checks to build wheel and source distribution, verify bundled HTML, and install the wheel in a clean virtual environment.
+- [ ] Manually test the documented Windows and Unix launch commands from a clean environment.
 - [ ] Review screenshots and documentation for accidental personal data.
 - [ ] Create a Git tag and release notes only after the checks above are complete.
 
