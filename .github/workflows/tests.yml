@@ -23,8 +23,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install package
         run: python -m pip install -e .
-      - name: Verify console command
-        run: liteguard --help
+      - name: Verify console commands
+        run: |
+          liteguard --help
+          liteguard-web --help
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Run development evaluation
