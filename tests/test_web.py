@@ -37,7 +37,9 @@ class WebInterfaceTests(unittest.TestCase):
         with urlopen(request) as response:
             result = json.loads(response.read())
         self.assertGreater(result["finding_count"], 0)
-        self.assertIn("risk_score", result)\n        self.assertIn("limitations", result)\n        self.assertTrue(all(item.get("description") for item in result["findings"]))
+        self.assertIn("risk_score", result)
+        self.assertIn("limitations", result)
+        self.assertTrue(all(item.get("description") for item in result["findings"]))
 
     def test_rejects_non_string_text(self):
         payload = json.dumps({"text": 42}).encode()
