@@ -6,6 +6,8 @@ This project uses a lightweight versioning scheme. Versions below 1.0.0 may chan
 
 ## [0.2.0] - Release candidate
 
+Package metadata and the runtime version are set to `0.2.0`. A formal GitHub release is pending clean-artifact CI and manual platform verification.
+
 ### Added
 - Optional loopback-only local web interface.
 - Browser-generated JSON analysis reports that omit the full submitted input.
