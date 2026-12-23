@@ -6,7 +6,7 @@ This project uses a lightweight versioning scheme. Versions below 1.0.0 may chan
 
 ## [0.2.0] - Release candidate
 
-Package metadata and the runtime version are set to `0.2.0`. A formal GitHub release is pending clean-artifact CI and manual platform verification.
+Package metadata and the runtime version are set to `0.2.0`. Linux and Windows CI checks now build both distributions, verify the bundled web UI, install the wheel in a clean environment, and smoke-test the packaged server. The formal GitHub release remains pending final maintainer review and publication.
 
 ### Added
 - Optional loopback-only local web interface.
