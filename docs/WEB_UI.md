@@ -29,3 +29,10 @@ The web server binds to loopback addresses only. Analysis requests are handled b
 Use **Open a previous JSON report** to select a report downloaded from LiteGuard-PI. The browser reads the file locally, validates the report format/version and required analysis fields, and displays the saved findings without sending the file to the Python server or re-running the detector. A valid imported report can be downloaded again.
 
 For safety, imports are limited to 2 MB and malformed or unsupported JSON is rejected. Imported report content is rendered as text; it is not treated as HTML. The report viewer does not restore the original submitted text because exports intentionally omit it.
+
+
+## Interactive rule guide
+
+Each rule card can be expanded to read its purpose, configured severity/weight, and a short illustrative phrase. **Find in latest results** scrolls to findings for that rule in the currently displayed analysis and highlights them. If the current analysis has no match for that rule, the page reports that instead. The guide describes the current configured patterns; examples are illustrative, not exhaustive detection coverage.
+
+Rule weights contribute to the heuristic score and are not probabilities. The combined score is capped at 100. Severity and risk labels are screening hints only, not proof of malicious intent or safety.
