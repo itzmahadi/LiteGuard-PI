@@ -29,6 +29,7 @@ LiteGuard-PI is an educational defensive project that inspects untrusted text fo
 - Provides human-readable and JSON output.
 - Includes an optional local web interface served only on loopback by default.
 - Exports JSON reports and reopens supported reports locally without re-running analysis.
+- Includes an expandable rule guide with examples and links to matching findings.
 - Processes text locally; it does not connect to an LLM or transmit input.
 - Includes unit tests, CLI integration tests, two development corpora, and an externally authored holdout evaluation.
 
@@ -167,7 +168,7 @@ The detector is context-blind: it may flag quoted examples or educational discus
 - [x] Browser-generated JSON report export (submitted text excluded)
 - [x] Local JSON report viewer (validated import; no re-analysis)
 - [x] In-memory recent-analysis history (current tab only)
-- [x] In-interface rule guide and limitations
+- [x] Interactive rule guide with examples and finding highlights
 
 ## License
 
