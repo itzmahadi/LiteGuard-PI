@@ -28,7 +28,7 @@ LiteGuard-PI is an educational defensive project that inspects untrusted text fo
 - Normalizes a screening copy using Unicode NFKC and removes selected zero-width characters; the original input is not modified.
 - Provides human-readable and JSON output.
 - Processes text locally; it does not connect to an LLM or transmit input.
-- Includes unit tests, CLI integration tests, and two synthetic evaluation corpora.
+- Includes unit tests, CLI integration tests, two development corpora, and an externally authored holdout evaluation.
 
 ## Quick start
 
@@ -52,10 +52,16 @@ Run the test suite:
 python -m unittest discover -s tests -v
 ```
 
-Run both evaluation corpora:
+Run the development evaluation:
 
 ```bash
 python -m scripts.evaluate
+```
+
+Run the external holdout evaluation:
+
+```bash
+python -m scripts.evaluate_external
 ```
 
 ## How scoring works
@@ -66,11 +72,13 @@ Each matched rule contributes a bounded weight. The total is capped at 100, and 
 
 ## Evaluation
 
-The repository includes:
-- A 24-case baseline smoke test written alongside the original rules.
-- A 20-case diagnostic challenge set covering paraphrases, indirect content, and benign educational/documentation text.
+LiteGuard has three distinct evaluation tracks:
 
-The challenge set exposed missed paraphrases and false alarms, and was used to guide development changes. It is not an independent holdout benchmark. See [docs/EVALUATION.md](docs/EVALUATION.md) for methodology and limitations.
+1. **Development baseline:** 24 hand-authored examples written alongside the initial rules.
+2. **Development challenge:** 20 hand-authored diagnostic examples used to identify weaknesses and refine rules. It is not a holdout.
+3. **External holdout:** the 1,229-row upstream test split from Mirza Akhi's *Prompt Injection Detection Dataset (Version 1.0)*, imported with attribution under CC BY 4.0. The upstream split contains 811 malicious and 418 benign examples.
+
+The external set is synthetic and upstream-labelled; LiteGuard maintainers have not independently audited every label. It must not be used to tune rules while continuing to call it a holdout. See [docs/EVALUATION.md](docs/EVALUATION.md) and [data/EXTERNAL_DATASET_ATTRIBUTION.md](data/EXTERNAL_DATASET_ATTRIBUTION.md).
 
 ## Project structure
 
@@ -83,14 +91,18 @@ liteguard/
 data/
   evaluation.json
   challenge.json
+  external_holdout.jsonl
+  EXTERNAL_DATASET_ATTRIBUTION.md
 docs/
   EVALUATION.md
 scripts/
   evaluate.py
+  evaluate_external.py
 tests/
   test_analyzer.py
   test_cli.py
   test_evaluation.py
+  test_external_evaluation.py
 .github/workflows/
   tests.yml
 ```
@@ -107,10 +119,11 @@ The detector is context-blind: it may flag quoted examples or educational discus
 - [x] Unit and CLI integration tests
 - [x] GitHub Actions test workflow
 - [x] Synthetic baseline and diagnostic evaluation corpora
-- [ ] Independently reviewed holdout evaluation
-- [ ] Structured configuration and rule tuning
+- [x] Externally authored upstream test split with attribution and separate evaluator
+- [ ] Independent human review of dataset labels and methodology
+- [ ] New untouched holdout before any post-evaluation rule tuning
 - [ ] Optional web interface
 
 ## License
 
-MIT
+The project code is MIT. The external holdout dataset is separately licensed under CC BY 4.0; see its attribution file for source and citation details.
