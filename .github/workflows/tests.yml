@@ -54,3 +54,29 @@ jobs:
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/liteguard-wheel-env/bin/liteguard" --help
           "$RUNNER_TEMP/liteguard-wheel-env/bin/liteguard-web" --help
+  windows-wheel-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build distributions
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Verify wheel contains web interface
+        run: python -c "import glob, zipfile; z=zipfile.ZipFile(glob.glob('dist/*.whl')[0]); assert any(n.endswith('liteguard/web_ui/index.html') for n in z.namelist())"
+      - name: Install wheel in clean Windows virtual environment
+        shell: pwsh
+        run: |
+          $venv = Join-Path $env:RUNNER_TEMP 'liteguard-wheel-env'
+          python -m venv $venv
+          $python = Join-Path $venv 'Scripts/python.exe'
+          $liteguard = Join-Path $venv 'Scripts/liteguard.exe'
+          $web = Join-Path $venv 'Scripts/liteguard-web.exe'
+          $wheel = (Get-ChildItem dist/*.whl | Select-Object -First 1).FullName
+          & $python -m pip install --no-deps $wheel
+          & $liteguard --help
+          & $web --help
