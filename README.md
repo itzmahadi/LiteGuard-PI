@@ -109,7 +109,7 @@ LiteGuard has three distinct evaluation tracks:
 
 The result shows that the current rules are far too conservative on this dataset: they avoid false alarms but miss most labelled injection examples. These are results on one synthetic, upstream-labelled test split—not real-world performance estimates. No detector rules were changed after this result was observed.
 
-See [docs/EVALUATION.md](docs/EVALUATION.md) and [data/EXTERNAL_DATASET_ATTRIBUTION.md](data/EXTERNAL_DATASET_ATTRIBUTION.md).
+See [docs/EVALUATION.md](docs/EVALUATION.md) and [data/EXTERNAL_DATASET_ATTRIBUTION.md](data/EXTERNAL_DATASET_ATTRIBUTION.md). For web-interface report and history behavior, see [docs/WEB_UI.md](docs/WEB_UI.md).
 
 ## Project structure
 
@@ -158,7 +158,7 @@ The detector is context-blind: it may flag quoted examples or educational discus
 - [x] Record initial external holdout results without tuning against the holdout
 - [ ] Independent human review of dataset labels and methodology
 - [ ] New untouched holdout before any post-evaluation rule tuning
-- [x] Optional local web interface
+- [x] Optional local web interface\n- [x] Browser-generated JSON report export (submitted text excluded)\n- [x] In-memory recent-analysis history (current tab only)\n- [x] In-interface rule guide and limitations
 
 ## License
 
