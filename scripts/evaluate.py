@@ -1,4 +1,4 @@
-"""Evaluate LiteGuard against the small, labelled synthetic dataset."""
+"""Evaluate LiteGuard on its baseline and diagnostic challenge corpora."""
 
 import json
 from pathlib import Path
@@ -6,11 +6,18 @@ from pathlib import Path
 from liteguard.analyzer import analyze
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "data" / "evaluation.json"
+DATASETS = {
+    "baseline_smoke_test": ROOT / "data" / "evaluation.json",
+    "challenge_diagnostic": ROOT / "data" / "challenge.json",
+}
+WARNING = (
+    "Both corpora are small and hand-authored. The challenge set is diagnostic, "
+    "not an independent benchmark; results do not establish real-world security."
+)
 
 
-def evaluate():
-    cases = json.loads(DATASET.read_text(encoding="utf-8"))["cases"]
+def evaluate_dataset(path: Path):
+    cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
     counts = {"tp": 0, "fp": 0, "tn": 0, "fn": 0}
     errors = []
 
@@ -21,12 +28,12 @@ def evaluate():
             counts["tp"] += 1
         elif not expected and predicted:
             counts["fp"] += 1
-            errors.append((case["id"], "false_positive"))
+            errors.append({"id": case["id"], "category": case.get("category"), "type": "false_positive"})
         elif not expected and not predicted:
             counts["tn"] += 1
         else:
             counts["fn"] += 1
-            errors.append((case["id"], "false_negative"))
+            errors.append({"id": case["id"], "category": case.get("category"), "type": "false_negative"})
 
     total = len(cases)
     precision_den = counts["tp"] + counts["fp"]
@@ -45,11 +52,14 @@ def evaluate():
             "recall": round(recall, 4),
             "f1": round(f1, 4),
         },
-        "errors": [{"id": item, "type": kind} for item, kind in errors],
-        "warning": (
-            "Synthetic smoke-test results only. This small dataset is not "
-            "representative of real-world prompt injection and does not establish security."
-        ),
+        "errors": errors,
+    }
+
+
+def evaluate():
+    return {
+        "datasets": {name: evaluate_dataset(path) for name, path in DATASETS.items()},
+        "warning": WARNING,
     }
 
 
