@@ -67,7 +67,8 @@ Use LiteGuard-PI to study defensive text screening, test your own applications, 
 - [x] Initial rule-based analysis engine and CLI
 - [x] Unit tests and CI
 - [ ] Add structured configuration and rule tuning
-- [ ] Evaluate against a documented, safely curated test set
+- [x] Add a small synthetic evaluation smoke-test dataset
+- [ ] Evaluate against an independently reviewed holdout test set
 - [ ] Optional web interface
 
 ## License
