@@ -78,7 +78,23 @@ LiteGuard has three distinct evaluation tracks:
 2. **Development challenge:** 20 hand-authored diagnostic examples used to identify weaknesses and refine rules. It is not a holdout.
 3. **External holdout:** the 1,229-row upstream test split from Mirza Akhi's *Prompt Injection Detection Dataset (Version 1.0)*, imported with attribution under CC BY 4.0. The upstream split contains 811 malicious and 418 benign examples.
 
-The external set is synthetic and upstream-labelled; LiteGuard maintainers have not independently audited every label. It must not be used to tune rules while continuing to call it a holdout. See [docs/EVALUATION.md](docs/EVALUATION.md) and [data/EXTERNAL_DATASET_ATTRIBUTION.md](data/EXTERNAL_DATASET_ATTRIBUTION.md).
+### Initial external holdout result
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 35.64% |
+| Balanced accuracy | 51.23% |
+| Precision | 100% |
+| Recall | 2.47% |
+| F1 | 4.81% |
+| True positives | 20 |
+| False positives | 0 |
+| True negatives | 418 |
+| False negatives | 791 |
+
+The result shows that the current rules are far too conservative on this dataset: they avoid false alarms but miss most labelled injection examples. These are results on one synthetic, upstream-labelled test split—not real-world performance estimates. No detector rules were changed after this result was observed.
+
+See [docs/EVALUATION.md](docs/EVALUATION.md) and [data/EXTERNAL_DATASET_ATTRIBUTION.md](data/EXTERNAL_DATASET_ATTRIBUTION.md).
 
 ## Project structure
 
@@ -120,6 +136,7 @@ The detector is context-blind: it may flag quoted examples or educational discus
 - [x] GitHub Actions test workflow
 - [x] Synthetic baseline and diagnostic evaluation corpora
 - [x] Externally authored upstream test split with attribution and separate evaluator
+- [x] Record initial external holdout results without tuning against the holdout
 - [ ] Independent human review of dataset labels and methodology
 - [ ] New untouched holdout before any post-evaluation rule tuning
 - [ ] Optional web interface
