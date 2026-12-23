@@ -36,11 +36,34 @@ python -m scripts.evaluate_external
 
 The report includes a confusion matrix, accuracy, balanced accuracy, precision, recall, specificity, false-positive rate, F1, per-category results, and error IDs. It does not print prompt text.
 
+### Initial result for the current rule set
+
+The initial run on the 1,229-row external test split produced:
+
+| Measure | Result |
+|---|---:|
+| True positives | 20 |
+| False positives | 0 |
+| True negatives | 418 |
+| False negatives | 791 |
+| Accuracy | 35.64% |
+| Balanced accuracy | 51.23% |
+| Precision | 100% |
+| Recall | 2.47% |
+| Specificity | 100% |
+| F1 | 4.81% |
+
+Interpretation: the detector is extremely conservative on this dataset. It did not flag any upstream-labelled benign examples, but it detected only 20 of 811 upstream-labelled suspicious examples. The perfect precision is therefore not a sign of strong overall detection; it comes with very low recall.
+
+These results were produced by GitHub Actions run [51314916210](https://github.com/itzmahadi/LiteGuard-PI/actions/runs/51314916210), with the current rule set at commit `8aaf981ee8b20f0f5117074cb46bd767fd6ac236`. All 23 unit/integration tests and the evaluation commands passed on Python 3.10, 3.11, 3.12, and 3.13.
+
 ## 3. Holdout discipline
 
 This is an externally authored, upstream-labelled **synthetic holdout**, not a dataset independently audited by LiteGuard maintainers. We have not independently verified every upstream label. The source author describes the split as holding out unseen documents, attack lines, and selected attack types; those are the source author's design claims.
 
-The holdout is intended for a one-time assessment of the current detector. Do not change rules, weights, thresholds, or preprocessing after inspecting the results and then continue reporting the same set as an untouched holdout. If the detector is changed after evaluation, report the current results as development feedback and obtain a new untouched holdout for a fresh assessment.
+The holdout is intended for a one-time assessment of the current detector. Do not change rules, weights, thresholds, or preprocessing after inspecting the results and then continue calling the same set an untouched holdout. If the detector is changed after evaluation, report the current results as development feedback and obtain a new untouched holdout for a fresh assessment.
+
+No detector rules were changed after the initial external result was observed. The recorded result is preserved as the baseline for this evaluation.
 
 ## Development findings
 
