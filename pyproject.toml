@@ -28,6 +28,10 @@ classifiers = [
 
 [project.scripts]
 liteguard = "liteguard.__main__:main"
+liteguard-web = "liteguard.web:main"
 
 [tool.setuptools.packages.find]
 include = ["liteguard*"]
+
+[tool.setuptools.package-data]
+liteguard = ["web_ui/*.html"]
