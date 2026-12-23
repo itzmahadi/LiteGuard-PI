@@ -25,9 +25,10 @@ LiteGuard-PI is an educational defensive project that inspects untrusted text fo
 
 - Reports explainable findings with rule IDs, categories, severity, and matched indicators.
 - Calculates a heuristic risk score from 0–100.
+- Normalizes a screening copy using Unicode NFKC and removes selected zero-width characters; the original input is not modified.
 - Provides human-readable and JSON output.
 - Processes text locally; it does not connect to an LLM or transmit input.
-- Includes unit tests, CLI integration tests, and a small synthetic evaluation smoke test.
+- Includes unit tests, CLI integration tests, and two synthetic evaluation corpora.
 
 ## Quick start
 
@@ -51,7 +52,7 @@ Run the test suite:
 python -m unittest discover -s tests -v
 ```
 
-Run the synthetic evaluation:
+Run both evaluation corpora:
 
 ```bash
 python -m scripts.evaluate
@@ -61,13 +62,15 @@ python -m scripts.evaluate
 
 Each matched rule contributes a bounded weight. The total is capped at 100, and a severity label is derived from that score for convenient triage.
 
-**The score is not a probability** that text is malicious, and it should not be used as an automatic allow/deny decision.
+**The score is not a probability** that text is malicious, and it should not be used as an automatic allow/deny decision. Pattern matches indicate text worth reviewing, not proof of malicious intent.
 
 ## Evaluation
 
-The repository includes a small, hand-authored synthetic dataset to check that the evaluation script and metric calculations work. It is a development smoke test—not an independently reviewed benchmark and not evidence of real-world detection performance.
+The repository includes:
+- A 24-case baseline smoke test written alongside the original rules.
+- A 20-case diagnostic challenge set covering paraphrases, indirect content, and benign educational/documentation text.
 
-See [docs/EVALUATION.md](docs/EVALUATION.md) for the methodology and limitations.
+The challenge set exposed missed paraphrases and false alarms, and was used to guide development changes. It is not an independent holdout benchmark. See [docs/EVALUATION.md](docs/EVALUATION.md) for methodology and limitations.
 
 ## Project structure
 
@@ -79,6 +82,7 @@ liteguard/
   rules.py
 data/
   evaluation.json
+  challenge.json
 docs/
   EVALUATION.md
 scripts/
@@ -95,12 +99,14 @@ tests/
 
 LiteGuard-PI is intended for learning about defensive text screening and testing your own applications. Do not treat a clean result as proof that content is safe. Real systems need layered controls, least-privilege design, strict tool authorization, output validation, and human review for sensitive actions.
 
+The detector is context-blind: it may flag quoted examples or educational discussion. It does not determine intent, enforce permissions, or safely handle downstream tool actions.
+
 ## Roadmap
 
 - [x] Initial rule-based analysis engine and CLI
 - [x] Unit and CLI integration tests
 - [x] GitHub Actions test workflow
-- [x] Synthetic evaluation smoke-test dataset
+- [x] Synthetic baseline and diagnostic evaluation corpora
 - [ ] Independently reviewed holdout evaluation
 - [ ] Structured configuration and rule tuning
 - [ ] Optional web interface
