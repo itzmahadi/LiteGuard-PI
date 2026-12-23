@@ -32,6 +32,10 @@ class WebInterfaceTests(unittest.TestCase):
             self.assertEqual(response.headers["Cache-Control"], "no-store")
             self.assertIn('id="reportFile"', body)
             self.assertIn("function isValidReport", body)
+            self.assertIn('data-guide-rule="LG001"', body)
+            self.assertIn("Illustrative match", body)
+            self.assertIn("Find in latest results", body)
+            self.assertIn("item.dataset.ruleId=f.rule_id", body)
             self.assertIn("Report loaded locally", body)
 
     def test_analyze_endpoint_returns_findings(self):
