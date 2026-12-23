@@ -80,3 +80,16 @@ jobs:
           & $python -m pip install --no-deps $wheel
           & $liteguard --help
           & $web --help
+          $process = Start-Process -FilePath $web -ArgumentList @('--host', '127.0.0.1', '--port', '18765') -PassThru -WindowStyle Hidden
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 15; $i++) {
+              try {
+                $response = Invoke-WebRequest -Uri 'http://127.0.0.1:18765/' -TimeoutSec 2
+                if ($response.StatusCode -eq 200 -and $response.Content.Contains('LiteGuard-PI')) { $ready = $true; break }
+              } catch { Start-Sleep -Seconds 1 }
+            }
+            if (-not $ready) { throw 'The packaged Windows web server did not serve its homepage.' }
+          } finally {
+            Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+          }
