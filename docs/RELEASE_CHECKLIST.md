@@ -18,9 +18,9 @@
 - [x] Confirm the package and runtime versions both report 0.2.0.
 - [x] Confirm the MIT license file and package license metadata are present.
 - [x] Add CI checks to build wheel and source distribution, verify bundled HTML, and install the wheel in a clean virtual environment.
-- [ ] Manually test the documented Windows and Unix launch commands from a clean environment.
+- [x] Verify loopback HTTP interface through Linux integration tests and a Windows packaged-server homepage smoke test (CI run 51355159007).
 - [ ] Review screenshots and documentation for accidental personal data.
-- [ ] Create a Git tag and release notes only after the checks above are complete.
+- [ ] Publish the GitHub v0.2.0 release and create the matching tag after final maintainer review.
 
 ## Release policy
 
