@@ -9,7 +9,7 @@
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2E8B57)
 ![Status](https://img.shields.io/badge/status-educational%20prototype-orange)
 
-[Overview](#overview) · [Quick start](#quick-start) · [Evaluation](#evaluation) · [Limitations](#limitations)
+[Overview](#overview) · [Quick start](#quick-start) · [Evaluation](#evaluation) · [Limitations](#limitations) · [Changelog](CHANGELOG.md) · [Release checklist](docs/RELEASE_CHECKLIST.md)
 
 </div>
 
