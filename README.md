@@ -5,6 +5,7 @@
 **Explainable prompt-injection risk analysis for learning and experimentation.**
 
 [![Tests](https://github.com/itzmahadi/LiteGuard-PI/actions/workflows/tests.yml/badge.svg)](https://github.com/itzmahadi/LiteGuard-PI/actions/workflows/tests.yml)
+![Version](https://img.shields.io/badge/version-0.2.0--rc-6f42c1)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2E8B57)
 ![Status](https://img.shields.io/badge/status-educational%20prototype-orange)
